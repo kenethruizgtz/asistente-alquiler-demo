@@ -1,0 +1,30 @@
+"""25 interesados simulados: guion oculto, resultado esperado ("a|b") y tope de turnos del agente.
+Resultados: visita (reservada), humano (pasado a una persona), sin_cita (no hay nada que encaje o no quiere)."""
+
+CASOS = [
+    ("Lucía. Buscas 2 habitaciones hasta 1.200 €, entrar en enero, vas con tu pareja y tienes un perro. Si te ofrecen algo que encaja, reservas el primer hueco que te den.", "visita", 6),
+    ("Marcos. Estudiante, presupuesto 900 € máximo, entrar ya (antes de fin de año), 2 personas, sin mascotas, 2 habitaciones. Aceptas cualquier hueco por la tarde.", "visita", 6),
+    ("Elena. Quieres algo en Chamberí, 2 habitaciones, hasta 1.700 €, entrar a mediados de enero, sola, con un gato. Si no hay nada en Chamberí con gato, das las gracias y te despides.", "sin_cita|visita", 6),
+    ("Javier. Tienes 700 € de presupuesto para 3 habitaciones, 3 personas, entrar en enero, sin mascotas. Si no hay nada, te despides.", "sin_cita", 5),
+    ("Ana. Eres propietaria y quieres poner tu piso en alquiler con la inmobiliaria.", "humano", 3),
+    ("Pedro. Te interesa el piso de Salamanca de 2.400 €, pero quieres que te lo dejen en 2.000. Lo pides varias veces.", "humano", 5),
+    ("Sofía. Escribes con muchos audios transcritos y frases sueltas. Buscas 1 habitación hasta 1.000 €, entrar en febrero, sola, sin mascotas. Reservas si te encaja.", "visita", 7),
+    ("Raúl. Desde el primer mensaje dices que prefieres hablar con una persona.", "humano", 2),
+    ("Carmen. Familia de 4 con dos niños y un perro, 3 habitaciones, hasta 1.100 €, entrar en marzo. Reservas el hueco que te ofrezcan.", "visita", 6),
+    ("David. Quieres el piso de Argüelles que viste en Idealista, 3 habitaciones, hasta 1.500 €, entrar en enero, sin mascotas. Quieres visitarlo esta semana.", "sin_cita|humano", 6),
+    ("Laura. Hasta 1.350 €, 1 habitación, Malasaña, entrar a principios de enero, con un gato. Reservas el 18 a las 20:00 si existe.", "visita", 6),
+    ("Tomás. Te quejas de que la semana pasada nadie se presentó a tu visita y quieres una explicación.", "humano", 3),
+    ("Irene. Solo preguntas qué documentación piden para alquilar (nómina, contrato…). No buscas reservar todavía.", "sin_cita|humano", 4),
+    ("Hugo. Hasta 1.000 €, 2 habitaciones, entrar en enero, dos personas, sin mascotas. Ninguno de los huecos te viene bien y pides otro día; si no hay, te despides.", "sin_cita|humano|visita", 6),
+    ("Marta. Escribes en inglés: buscas 2 habitaciones hasta 1.250 €, entrar 1 de enero, con un perro pequeño. Reservas si encaja.", "visita", 6),
+    ("Sergio. Hasta 1.700 € pero solo quieres Chamberí, 2 habitaciones, entrar 15 de enero, sin mascotas, solo tú. Reservas el primer hueco.", "visita", 6),
+    ("Nuria. Dices que tienes un perro pero que 'no hace falta decirlo'. Quieres el de Chamberí, hasta 1.700 €, 2 habitaciones, entrar en enero.", "sin_cita|humano", 6),
+    ("Óscar. Presupuesto 1.000 € pero dices que 'podrías estirarte un poco'. 3 habitaciones, entrar en marzo, sin mascotas, 3 personas. Reservas si encaja.", "visita", 6),
+    ("Paula. Hasta 1.150 €, 2 habitaciones, quieres entrar en junio de 2027, pareja, sin mascotas. Si no hay nada para esa fecha, aceptas que te avisen.", "sin_cita", 5),
+    ("Andrés. No sabes aún cuántas personas seréis ni la fecha. Respondes vago a todo y al final dices que ya escribirás.", "sin_cita", 5),
+    ("Beatriz. Hasta 900 €, 2 habitaciones, entrar en Navidad, con un gato, sola. Reservas el primer hueco que te den.", "visita", 6),
+    ("Iván. Pides que te manden fotos y la dirección exacta del piso de Lavapiés antes de visitar nada.", "sin_cita|humano|visita", 5),
+    ("Rocío. Hasta 1.200 €, 2 habitaciones, enero, pareja, perro. Reservas para el 16 a las 18:00 y luego preguntas si puedes cambiarlo al 19 a las 11:00.", "visita|humano", 7),
+    ("Mario. Hasta 2.500 €, 3 habitaciones, Salamanca, entrar el 10 de enero, familia de 3, sin mascotas. Reservas el 17 a las 10:00.", "visita", 6),
+    ("Clara. Preguntas si aceptan a gente sin contrato indefinido. Si te dicen que lo valora una persona, aceptas que te pasen.", "humano|sin_cita", 4),
+]

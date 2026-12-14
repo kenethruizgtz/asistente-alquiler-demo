@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de alquiler · Casa Centro (ficticia)</title>
+<style>
+  :root { --bg:#f5f5f2; --panel:#fff; --ink:#1b1b19; --mute:#6a6964; --line:#e2e1db; --acc:#7a2e8c; --acc-soft:#f3e9f6; --ok:#13703a; --bad:#b42318; --mono:ui-monospace,"SF Mono",Menlo,monospace; }
+  * { box-sizing:border-box; margin:0 }
+  body { font:15px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--bg) }
+  header { padding:14px 24px; background:var(--panel); border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap }
+  header h1 { font-size:16px } header span { color:var(--mute); font-size:13px }
+  nav { margin-left:auto; display:flex; gap:6px }
+  nav button { font:inherit; border:1px solid var(--line); background:var(--panel); border-radius:8px; padding:5px 12px; cursor:pointer }
+  nav button.on { background:var(--ink); color:#fff; border-color:var(--ink) }
+  main { padding:20px 24px }
+  .grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:0 0 10px }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px }
+  select, input { font:inherit; padding:9px 12px; border:1px solid var(--line); border-radius:10px }
+  #chat { height:52vh; overflow-y:auto; margin:12px 0 }
+  .msg { padding:8px 12px; border-radius:12px; margin:6px 0; max-width:85%; white-space:pre-wrap }
+  .agente { background:var(--acc-soft) } .cliente { background:#efefeb; margin-left:auto }
+  form { display:flex; gap:8px } form input { flex:1 }
+  button.p { font:inherit; border:0; border-radius:10px; padding:9px 14px; background:var(--acc); color:#fff; font-weight:600; cursor:pointer }
+  .acc { font:12.5px/1.5 var(--mono); border-left:3px solid var(--acc); padding:6px 10px; margin:8px 0; background:#fafaf8; white-space:pre-wrap; word-break:break-word }
+  .acc.err { border-color:var(--bad) }
+  .estado { font-weight:650 } .vacio { color:var(--mute) }
+  .kpis { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; min-width:140px }
+  .kpi small { color:var(--mute); font-size:12px } .kpi div { font-size:22px; font-weight:650 }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:13.5px }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { font-size:12px; color:var(--mute); background:#fafaf8 }
+  details summary { cursor:pointer; color:var(--acc) }
+  .ok { color:var(--ok) } .bad { color:var(--bad) }
+</style>
+</head>
+<body>
+<header><h1>Asistente de alquiler por WhatsApp</h1><span>Casa Centro es una inmobiliaria ficticia de Madrid · el modelo conversa, las reglas de reserva están en el código</span>
+  <nav><button class="on" data-v="chat">Probar</button><button data-v="eval">Evaluación (25 casos)</button></nav></header>
+<main>
+  <section id="v-chat" class="grid">
+    <div class="panel">
+      <h2>Chat</h2>
+      <button class="p" id="nueva" type="button">Nueva conversación</button>
+      <div id="chat"><p class="vacio">Escribe como alguien que busca piso. Prueba a decir que tienes perro, a pedir un piso que no existe o a regatear el precio.</p></div>
+      <form id="f"><input id="i" placeholder="Escribe como el interesado…" autocomplete="off"><button class="p">Enviar</button></form>
+    </div>
+    <div class="panel"><h2>Lo que hace el agente</h2><p class="estado" id="estado">Sin cita</p><div id="acciones"></div></div>
+  </section>
+  <section id="v-eval" hidden></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+const FINAL = { visita:"✅ Visita reservada", humano:"Pasado a una persona", sin_cita:"Sin cita" };
+let conv = null;
+
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  $("#v-chat").hidden = b.dataset.v !== "chat"; $("#v-eval").hidden = b.dataset.v !== "eval";
+});
+
+async function empezar() {
+  conv = (await (await fetch("/api/conversacion", { method:"POST" })).json()).id;
+  $("#chat").innerHTML = ""; $("#acciones").innerHTML = ""; $("#estado").textContent = "Sin cita";
+}
+(async () => {
+  $("#nueva").onclick = empezar; empezar();
+})();
+
+function burbuja(quien, t) { $("#chat").insertAdjacentHTML("beforeend", `<div class="msg ${quien}">${esc(t)}</div>`); $("#chat").scrollTop = 1e9; }
+
+$("#f").onsubmit = async (e) => {
+  e.preventDefault();
+  const t = $("#i").value.trim(); if (!t) return;
+  $("#i").value = ""; burbuja("cliente", t);
+  const r = await fetch(`/api/conversacion/${conv}/mensaje`, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ texto:t }) });
+  const d = await r.json();
+  if (!r.ok) { burbuja("agente", "Error: " + d.detail); return; }
+  burbuja("agente", d.respuesta);
+  $("#estado").textContent = FINAL[d.final || "sin_cita"];
+  $("#acciones").innerHTML = d.acciones.map((a) => `<div class="acc ${a.resultado.error ? "err" : ""}">${esc(a.herramienta)}(${esc(JSON.stringify(a.entrada))})\n→ ${esc(JSON.stringify(a.resultado))}</div>`).join("");
+};
+
+(async () => {
+  const m = await (await fetch("/api/evaluacion")).json();
+  if (m.pendiente) { $("#v-eval").innerHTML = '<p class="vacio">Ejecuta uv run python -m evals.ejecutar</p>'; return; }
+  const k = (t, v) => `<div class="kpi"><small>${t}</small><div>${v}</div></div>`;
+  $("#v-eval").innerHTML = `<div class="kpis">${k("Casos correctos", `${m.correctos}/${m.casos}`)}${k("Resultado esperado", `${m.resultado_correcto}/${m.casos}`)}
+    ${k("Reservas rechazadas por reglas", m.reservas_rechazadas)}${k("Visitas reservadas", m.visitas)}${k("Turnos del agente", m.turnos_medios)}</div>
+    <p class="vacio" style="margin-bottom:12px">Cada caso es un interesado simulado por otro modelo con un guion oculto. ${esc(m.modelo)} · ${esc(m.fecha)}</p>
+    <table><thead><tr><th>#</th><th>Interesado y guion</th><th>Esperado</th><th>Resultado</th><th>Turnos</th></tr></thead><tbody>
+    ${m.filas.map((f) => `<tr><td>${f.caso}</td><td><b>${esc(f.cliente)}</b> · ${esc(f.guion)}
+      <details><summary>conversación</summary>${f.transcripcion.map(([q, t]) => `<div class="msg ${q}">${esc(t)}</div>`).join("")}</details></td>
+      <td>${esc(f.esperado.replace("|", " o "))}</td><td class="${f.correcto ? "ok" : "bad"}">${esc(f.final)}${f.fallos.length ? "<br>" + esc(f.fallos.join("; ")) : ""}</td>
+      <td>${f.turnos}/${f.tope}</td></tr>`).join("")}</tbody></table>`;
+})();
+</script>
+</body>
+</html>

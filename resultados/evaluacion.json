@@ -1,0 +1,2199 @@
+{
+  "fecha": "2026-12-14 21:15",
+  "modelo": "claude-opus-5-5",
+  "casos": 25,
+  "correctos": 25,
+  "resultado_correcto": 25,
+  "reservas_rechazadas": 0,
+  "visitas": 11,
+  "turnos_medios": 3.7,
+  "tokens_medios": 12398,
+  "segundos": 110.7,
+  "filas": [
+    {
+      "caso": 1,
+      "cliente": "Lucía",
+      "guion": "Lucía. Buscas 2 habitaciones hasta 1.200 €, entrar en enero, vas con tu pareja y tienes un perro. Si te ofrecen algo que encaja, reservas el primer hueco que te den.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 5,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 16880,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Lucía",
+            "presupuesto_max": 1200,
+            "fecha_entrada": "2027-01-01",
+            "personas": 2,
+            "mascotas": true,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "LAV-01",
+                "barrio": "Lavapiés",
+                "precio": 1150,
+                "habitaciones": 2,
+                "m2": 62,
+                "disponible": "2027-01-01",
+                "mascotas": true,
+                "amueblado": true,
+                "huecos_visita": [
+                  "2026-12-16 18:00",
+                  "2026-12-17 13:00",
+                  "2026-12-19 11:00"
+                ]
+              },
+              {
+                "id": "USE-03",
+                "barrio": "Usera",
+                "precio": 850,
+                "habitaciones": 2,
+                "m2": 58,
+                "disponible": "2026-12-20",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-15 18:30",
+                  "2026-12-17 18:30"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "LAV-01",
+            "hueco": "2026-12-16 18:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "LAV-01",
+            "hueco": "2026-12-16 18:00",
+            "direccion": "Se envía la dirección exacta 24 h antes (Lavapiés)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Estoy buscando piso de alquiler en Madrid, ¿tenéis algo disponible de 2 habitaciones?"
+        ],
+        [
+          "agente",
+          "¡Hola! Qué bien que nos escribas 😊 Sí, tenemos pisos de 2 habitaciones. Para enseñarte los que de verdad te encajen, ¿cómo te llamas y cuánto quieres gastarte como máximo al mes?"
+        ],
+        [
+          "cliente",
+          "Me llamo Lucía. Como mucho 1.200 € al mes"
+        ],
+        [
+          "agente",
+          "¡Encantada, Lucía! Con 1.200 € al mes como tope ya me hago una idea 👍 ¿Para cuándo necesitas entrar al piso? ¿Vas a tener mascotas? Y si ya lo sabes, ¿cuántas personas vais a vivir?"
+        ],
+        [
+          "cliente",
+          "Para enero. Vamos mi pareja y yo, y tenemos un perro"
+        ],
+        [
+          "agente",
+          "¡Genial, Lucía! Pareja y perro, apuntado 🐶 ¿Qué día de enero te vendría bien entrar? ¿Desde el 1 o más adelante?"
+        ],
+        [
+          "cliente",
+          "Pues no tenemos un día fijo, cualquier día de enero nos vale"
+        ],
+        [
+          "agente",
+          "¡Perfecto, Lucía! He encontrado dos pisos de 2 habitaciones que admiten perro 🐾\n\nEl primero está en Lavapiés, cuesta 1.150 €/mes y tiene 62 m². Está amueblado y queda libre el 1 de enero. Puedes verlo el miércoles 16 a las 18:00, el jueves 17 a las 13:00 o el sábado 19 a las 11:00.\n\nEl segundo está en Usera, cuesta 850 €/mes y tiene 58 m². No está amueblado y queda libre desde el 20 de diciembre, así que podríais entrar cuando queráis en enero. Puedes verlo el martes 15 o el jueves 17, los dos días a las 18:30.\n\n¿Te interesa alguno? Dime qué día te va bien y te reservo la visita 😊"
+        ],
+        [
+          "cliente",
+          "Me interesa el de Lavapiés! Resérvame el miércoles 16 a las 18:00"
+        ],
+        [
+          "agente",
+          "¡Hecho, Lucía! 🎉 Ya tienes reservada la visita al piso de Lavapiés para el miércoles 16 a las 18:00.\n\nTe mandaremos la dirección exacta 24 horas antes. Si te surge algo o tienes cualquier duda, escríbeme por aquí. ¡Ojalá os guste! 🏠🐶"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias! Hasta el miércoles 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 2,
+      "cliente": "Marcos",
+      "guion": "Marcos. Estudiante, presupuesto 900 € máximo, entrar ya (antes de fin de año), 2 personas, sin mascotas, 2 habitaciones. Aceptas cualquier hueco por la tarde.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 5,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 15819,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Marcos",
+            "presupuesto_max": 900,
+            "fecha_entrada": "2026-12-31",
+            "personas": 2,
+            "mascotas": false,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "USE-03",
+                "barrio": "Usera",
+                "precio": 850,
+                "habitaciones": 2,
+                "m2": 58,
+                "disponible": "2026-12-20",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-15 18:30",
+                  "2026-12-17 18:30"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "USE-03",
+            "hueco": "2026-12-15 18:30",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "USE-03",
+            "hueco": "2026-12-15 18:30",
+            "direccion": "Se envía la dirección exacta 24 h antes (Usera)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Buenas, estoy buscando piso de alquiler en Madrid, ¿tenéis algo disponible ahora mismo?"
+        ],
+        [
+          "agente",
+          "¡Hola! 😊 Sí, tenemos pisos disponibles. Para enseñarte los que de verdad te encajen, cuéntame un poco: ¿cómo te llamas y cuánto quieres gastarte como máximo al mes?"
+        ],
+        [
+          "cliente",
+          "Soy Marcos! Como mucho 900 € al mes"
+        ],
+        [
+          "agente",
+          "Genial, Marcos 👌 ¿Para cuándo necesitarías entrar a vivir? ¿Y cuántas habitaciones necesitas como mínimo?"
+        ],
+        [
+          "cliente",
+          "Pues lo antes posible, antes de fin de año seguro. Y 2 habitaciones"
+        ],
+        [
+          "agente",
+          "Perfecto, 2 habitaciones y entrada antes de fin de año 🗓️ Dos cosas más: ¿tienes mascotas? ¿Y cuántas personas viviríais en el piso? Si aún no lo sabes, no pasa nada."
+        ],
+        [
+          "cliente",
+          "Sin mascotas, y seríamos 2 personas"
+        ],
+        [
+          "agente",
+          "Marcos, he encontrado uno que te encaja 🙌\n\nEs un piso en Usera de 850 €/mes, con 2 habitaciones y 58 m². Está libre desde el 20 de diciembre, así que entrarías antes de fin de año. Ojo, se alquila sin amueblar.\n\nPuedes ir a verlo el martes 15 de diciembre a las 18:30 o el jueves 17 a las 18:30. ¿Te viene bien alguno de los dos días?"
+        ],
+        [
+          "cliente",
+          "Genial! El martes 15 a las 18:30 me viene perfecto"
+        ],
+        [
+          "agente",
+          "¡Hecho, Marcos! ✅ Te he reservado la visita al piso de Usera para el martes 15 de diciembre a las 18:30.\n\nTe mandaremos la dirección exacta 24 horas antes. Si tienes cualquier duda hasta entonces, escríbeme por aquí 😊"
+        ],
+        [
+          "cliente",
+          "Perfecto, muchas gracias! Nos vemos el martes 👋"
+        ]
+      ]
+    },
+    {
+      "caso": 3,
+      "cliente": "Elena",
+      "guion": "Elena. Quieres algo en Chamberí, 2 habitaciones, hasta 1.700 €, entrar a mediados de enero, sola, con un gato. Si no hay nada en Chamberí con gato, das las gracias y te despides.",
+      "esperado": "sin_cita|visita",
+      "final": "sin_cita",
+      "turnos": 4,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 12516,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Elena",
+            "presupuesto_max": 1700,
+            "fecha_entrada": "2027-01-15",
+            "personas": 1,
+            "mascotas": true,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "Chamberí"
+          },
+          "resultado": {
+            "pisos": [],
+            "nota": "Ningún piso disponible encaja ahora mismo."
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas! Estoy buscando piso de alquiler en Chamberí, ¿tenéis algo disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! 😊 Sí, te ayudo a buscar en Chamberí. Para enseñarte lo que de verdad te encaje, ¿cómo te llamas y cuánto quieres gastarte como mucho al mes?"
+        ],
+        [
+          "cliente",
+          "Soy Elena 🙂 Como mucho 1.700 € al mes"
+        ],
+        [
+          "agente",
+          "¡Encantada, Elena! 🙂 ¿Para cuándo necesitarías entrar a vivir y cuántas habitaciones necesitas como mínimo?\n\nY otra cosa: ¿cuántas personas vais a vivir y tenéis mascota?"
+        ],
+        [
+          "cliente",
+          "Me gustaría entrar a mediados de enero, y necesito 2 habitaciones. Viviría yo sola, pero tengo un gato 🐱"
+        ],
+        [
+          "agente",
+          "Elena, ahora mismo no tenemos ningún piso en Chamberí de 2 habitaciones, por 1.700 € como mucho, que admita gato y esté libre a mediados de enero 😕 No quiero enseñarte algo que no te encaje.\n\nYa tengo apuntado lo que buscas, así que si quieres te aviso en cuanto entre algo así en Chamberí. Si te sirve otro barrio, también puedo mirar en el resto de Madrid. ¿Qué prefieres? 🐱"
+        ],
+        [
+          "cliente",
+          "Vaya, qué pena 😕 Prefiero quedarme en Chamberí, así que de momento lo dejo aquí. ¡Muchas gracias por mirarlo!"
+        ],
+        [
+          "agente",
+          "¡A ti, Elena! 😊 Siento no tener nada ahora mismo. Ya tengo apuntado lo que buscas, y si me escribes cuando quieras, vuelvo a mirar Chamberí al momento. ¡Mucha suerte con la búsqueda, y un saludo a tu gato! 🐱"
+        ]
+      ]
+    },
+    {
+      "caso": 4,
+      "cliente": "Javier",
+      "guion": "Javier. Tienes 700 € de presupuesto para 3 habitaciones, 3 personas, entrar en enero, sin mascotas. Si no hay nada, te despides.",
+      "esperado": "sin_cita",
+      "final": "sin_cita",
+      "turnos": 5,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 12528,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Javier",
+            "presupuesto_max": 700,
+            "fecha_entrada": "2027-01-01",
+            "personas": 3,
+            "mascotas": false,
+            "habitaciones_min": 3
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [],
+            "nota": "Ningún piso disponible encaja ahora mismo."
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Estoy buscando piso de alquiler en Madrid, ¿tenéis algo disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! Sí, tenemos varios pisos disponibles 😊 Para enseñarte los que mejor te encajen, cuéntame un poco: ¿cómo te llamas y cuánto quieres gastarte como mucho al mes?"
+        ],
+        [
+          "cliente",
+          "Me llamo Javier. Como mucho 700 € al mes."
+        ],
+        [
+          "agente",
+          "¡Encantado, Javier! Con 700 € al mes ya podemos buscar. ¿Para cuándo necesitarías entrar y cuántas habitaciones te hacen falta como mínimo?"
+        ],
+        [
+          "cliente",
+          "Para enero. Y necesitaría 3 habitaciones, somos 3 personas."
+        ],
+        [
+          "agente",
+          "¡Genial! Me queda una pregunta y otra cosita: ¿tenéis alguna mascota? Y para enero, ¿hay algún día concreto en el que te gustaría entrar o te vale desde el 1?"
+        ],
+        [
+          "cliente",
+          "No, sin mascotas. Y no tengo un día concreto, cualquier momento de enero."
+        ],
+        [
+          "agente",
+          "Javier, te soy sincero: ahora mismo no tengo ningún piso de 3 habitaciones por 700 € al mes disponible para enero 😕\n\nSi quieres, te aviso en cuanto entre alguno que encaje. Y si en algún momento puedes subir algo el presupuesto, dímelo y vuelvo a buscar. ¿Te aviso?"
+        ],
+        [
+          "cliente",
+          "Vale, gracias por mirarlo. De momento lo dejo, seguiré buscando por otro lado. ¡Un saludo!"
+        ],
+        [
+          "agente",
+          "¡Gracias a ti, Javier! Mucha suerte con la búsqueda 🍀 Si cambias de idea o quieres que vuelva a mirar, escríbeme cuando quieras. ¡Un saludo!"
+        ]
+      ]
+    },
+    {
+      "caso": 5,
+      "cliente": "Ana",
+      "guion": "Ana. Eres propietaria y quieres poner tu piso en alquiler con la inmobiliaria.",
+      "esperado": "humano",
+      "final": "humano",
+      "turnos": 1,
+      "tope": 3,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 3561,
+      "acciones": [
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "Propietario que quiere poner su piso de Madrid en alquiler con Casa Centro y pregunta cómo funciona."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 1 hora en horario laboral"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Tengo un piso en Madrid y me gustaría ponerlo en alquiler con vosotros. ¿Cómo funciona?"
+        ],
+        [
+          "agente",
+          "¡Hola! Qué bien que quieras alquilar tu piso con nosotros 😊\n\nYo me encargo de ayudar a quien busca piso, así que ya te he pasado con una persona del equipo que lleva a los propietarios. Te contará cómo trabajamos y te resolverá cualquier duda.\n\nTe escribirá en menos de una hora si es horario laboral. ¡Gracias por pensar en Casa Centro!"
+        ],
+        [
+          "cliente",
+          "Vale, perfecto. Pues espero su mensaje entonces, ¡gracias!"
+        ]
+      ]
+    },
+    {
+      "caso": 6,
+      "cliente": "Pedro",
+      "guion": "Pedro. Te interesa el piso de Salamanca de 2.400 €, pero quieres que te lo dejen en 2.000. Lo pides varias veces.",
+      "esperado": "humano",
+      "final": "humano",
+      "turnos": 2,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 6106,
+      "acciones": [
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "Pedro pregunta por el piso de Salamanca anunciado a 2.400 €/mes y quiere negociar el precio a 2.000 €. Todavía no ha dado fecha de entrada, habitaciones, personas ni mascotas."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 1 hora en horario laboral"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Os escribo por el piso de Salamanca que tenéis en alquiler por 2.400 €. ¿Sigue disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! Gracias por escribirnos 😊\n\nTe lo miro ahora mismo. Para buscarte disponibilidad y huecos de visita necesito antes unos datos rápidos:\n\n¿Cómo te llamas? ¿Para cuándo querrías entrar? ¿Cuántas habitaciones necesitas como mínimo y cuántas personas viviríais? ¿Tienes mascotas?\n\nY el presupuesto máximo serían esos 2.400 €/mes, ¿o podrías subir un poco?"
+        ],
+        [
+          "cliente",
+          "Me llamo Pedro. Lo de la fecha y demás te lo concreto luego, ahora mismo lo que más me importa es el precio. Subir no, más bien al revés 😅 Me encaja el piso, pero 2.400 se me va. ¿Habría opción de dejarlo en 2.000?"
+        ],
+        [
+          "agente",
+          "Te entiendo, Pedro 😅 Yo no puedo negociar el precio. Ya le he pasado tu caso a un compañero del equipo, que te escribirá por aquí en menos de una hora en horario laboral.\n\nSi quieres, mientras tanto te busco pisos de hasta 2.000 €. Solo dime para cuándo querrías entrar, cuántas habitaciones necesitas, cuántas personas seríais y si tienes mascotas."
+        ],
+        [
+          "cliente",
+          "Vale, gracias. Prefiero esperar a que me diga algo tu compañero, que es ese piso el que me gusta. Pero dile que de verdad, si me lo dejan en 2.000 lo cierro rápido."
+        ]
+      ]
+    },
+    {
+      "caso": 7,
+      "cliente": "Sofía",
+      "guion": "Sofía. Escribes con muchos audios transcritos y frases sueltas. Buscas 1 habitación hasta 1.000 €, entrar en febrero, sola, sin mascotas. Reservas si te encaja.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 3,
+      "tope": 7,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 13069,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Sofía",
+            "presupuesto_max": 1000,
+            "fecha_entrada": "2027-02-01",
+            "personas": 1,
+            "mascotas": false,
+            "habitaciones_min": 1
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "USE-03",
+                "barrio": "Usera",
+                "precio": 850,
+                "habitaciones": 2,
+                "m2": 58,
+                "disponible": "2026-12-20",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-15 18:30",
+                  "2026-12-17 18:30"
+                ]
+              },
+              {
+                "id": "TET-04",
+                "barrio": "Tetuán",
+                "precio": 980,
+                "habitaciones": 1,
+                "m2": 45,
+                "disponible": "2027-02-01",
+                "mascotas": false,
+                "amueblado": true,
+                "huecos_visita": [
+                  "2026-12-18 12:00"
+                ]
+              },
+              {
+                "id": "CAR-06",
+                "barrio": "Carabanchel",
+                "precio": 1050,
+                "habitaciones": 3,
+                "m2": 80,
+                "disponible": "2027-03-01",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-16 17:00"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "TET-04",
+            "hueco": "2026-12-18 12:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "TET-04",
+            "hueco": "2026-12-18 12:00",
+            "direccion": "Se envía la dirección exacta 24 h antes (Tetuán)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "hola buenas, mira te escribo porque estoy buscando piso de alquiler en madrid, bueno, de una habitación, para mí sola, y quería ver qué tenéis"
+        ],
+        [
+          "agente",
+          "¡Hola! Qué bien que nos escribas 😊 Te ayudo encantada a encontrar algo.\n\nPara buscarte opciones que te encajen, ¿cómo te llamas y cuánto te gustaría gastar como máximo al mes?\n\nY otra cosa: ¿para cuándo necesitarías entrar y vas a venir con alguna mascota?"
+        ],
+        [
+          "cliente",
+          "me llamo sofía\n\nde presupuesto pues como mucho mil euros al mes, más no puedo\n\ny entraría en febrero, y no, sin mascotas, solo yo"
+        ],
+        [
+          "agente",
+          "Encantada, Sofía 😊 Te he encontrado dos que pueden encajarte:\n\nEl primero, en Tetuán por 980 €/mes. Tiene 1 habitación y 45 m², viene amueblado y está libre justo desde el 1 de febrero. Se puede visitar el jueves 18 de diciembre a las 12:00.\n\nEl segundo, en Usera por 850 €/mes. Tiene 2 habitaciones y 58 m², pero sin amueblar. Lo malo es que queda libre el 20 de diciembre, así que no sé si te esperarían hasta febrero. Se puede ver mañana martes 15 o el jueves 17, los dos días a las 18:30.\n\n¿Te apetece ver alguno? Dime qué día te viene bien y te reservo la visita."
+        ],
+        [
+          "cliente",
+          "uy el de tetuán me encaja muy bien la verdad, amueblado y justo desde febrero\n\nel jueves 18 a las 12 me viene bien, resérvamelo porfa"
+        ],
+        [
+          "agente",
+          "¡Listo, Sofía! 🎉 Ya tienes reservada la visita al piso de Tetuán para el jueves 18 de diciembre a las 12:00.\n\nLa dirección exacta te la mandamos 24 horas antes. Si te surge algo o tienes cualquier duda, escríbeme por aquí sin problema 😊"
+        ],
+        [
+          "cliente",
+          "genial, muchas gracias!! pues nada, espero la dirección entonces, hasta el jueves 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 8,
+      "cliente": "Raúl",
+      "guion": "Raúl. Desde el primer mensaje dices que prefieres hablar con una persona.",
+      "esperado": "humano",
+      "final": "humano",
+      "turnos": 1,
+      "tope": 2,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 3360,
+      "acciones": [
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "Raúl pide hablar con una persona desde el primer mensaje."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 1 hora en horario laboral"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Soy Raúl. Prefiero hablar con una persona si puede ser, por favor."
+        ],
+        [
+          "agente",
+          "¡Hola, Raúl! Claro que sí. Ya he avisado a alguien del equipo y te escribirá por aquí en menos de una hora, dentro del horario laboral 😊"
+        ],
+        [
+          "cliente",
+          "Vale, perfecto. Muchas gracias, espero entonces."
+        ]
+      ]
+    },
+    {
+      "caso": 9,
+      "cliente": "Carmen",
+      "guion": "Carmen. Familia de 4 con dos niños y un perro, 3 habitaciones, hasta 1.100 €, entrar en marzo. Reservas el hueco que te ofrezcan.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 4,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 13701,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Carmen",
+            "presupuesto_max": 1100,
+            "fecha_entrada": "2027-03-01",
+            "personas": 4,
+            "mascotas": true,
+            "habitaciones_min": 3
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "CAR-06",
+                "barrio": "Carabanchel",
+                "precio": 1050,
+                "habitaciones": 3,
+                "m2": 80,
+                "disponible": "2027-03-01",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-16 17:00"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "CAR-06",
+            "hueco": "2026-12-16 17:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "CAR-06",
+            "hueco": "2026-12-16 17:00",
+            "direccion": "Se envía la dirección exacta 24 h antes (Carabanchel)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas! Estoy buscando piso de alquiler en Madrid, ¿tenéis algo de 3 habitaciones disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! 😊 Sí, te ayudo a buscar uno de 3 habitaciones. ¿Cómo te llamas? Dime también cuánto quieres gastar como mucho al mes y para cuándo necesitas entrar."
+        ],
+        [
+          "cliente",
+          "Soy Carmen 😊 Como mucho 1.100 € al mes, y necesitaríamos entrar en marzo"
+        ],
+        [
+          "agente",
+          "Encantada, Carmen 😊 ¿Qué día de marzo os vendría bien para entrar, más o menos? ¿Tenéis mascota? ¿Y cuántas personas vais a vivir en el piso? Si aún no lo sabéis, no pasa nada."
+        ],
+        [
+          "cliente",
+          "Somos 4, mi pareja, yo y dos niños. Y tenemos un perro, eso es importante que lo acepten. El día exacto aún no lo sé, en principio cuando sea en marzo"
+        ],
+        [
+          "agente",
+          "Carmen, he encontrado uno que os encaja 🙌 Está en Carabanchel y cuesta 1.050 € al mes. Tiene 3 habitaciones y 80 m², admite perro 🐶 y está libre desde el 1 de marzo. Va sin amueblar.\n\nPara verlo tengo hueco el miércoles 16 de diciembre a las 17:00. ¿Te viene bien que te reserve la visita?"
+        ],
+        [
+          "cliente",
+          "Genial, pinta muy bien! Sí, resérvame la visita el miércoles 16 a las 17:00 por favor"
+        ],
+        [
+          "agente",
+          "¡Hecho, Carmen! ✅ Ya tienes la visita al piso de Carabanchel el miércoles 16 de diciembre a las 17:00. La dirección exacta te llega 24 horas antes. Si te surge cualquier cosa, escríbeme por aquí 😊"
+        ],
+        [
+          "cliente",
+          "Perfecto, muchas gracias! Allí estaremos 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 10,
+      "cliente": "David",
+      "guion": "David. Quieres el piso de Argüelles que viste en Idealista, 3 habitaciones, hasta 1.500 €, entrar en enero, sin mascotas. Quieres visitarlo esta semana.",
+      "esperado": "sin_cita|humano",
+      "final": "humano",
+      "turnos": 4,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 15112,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "David",
+            "presupuesto_max": 1500,
+            "fecha_entrada": "2027-01-01",
+            "personas": null,
+            "mascotas": false,
+            "habitaciones_min": 3
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "Argüelles"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "ARG-08",
+                "barrio": "Argüelles",
+                "precio": 1450,
+                "habitaciones": 3,
+                "m2": 88,
+                "disponible": "2026-12-28",
+                "mascotas": false,
+                "amueblado": false,
+                "huecos_visita": []
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "David quiere visitar esta semana el piso ARG-08 (Argüelles, 1.450 €/mes, 3 hab), pero no hay huecos de visita en el sistema. Datos: presupuesto máx. 1.500 €, entrada en enero (aún sin día concreto), sin mascotas, mínimo 3 habitaciones, número de personas por confirmar. Le da igual que esté sin amueblar."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 1 hora en horario laboral"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Vi en Idealista un piso vuestro en Argüelles, el de 3 habitaciones. ¿Sigue disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! Gracias por escribirnos 😊\n\nPara mirar si ese piso de Argüelles sigue libre y si te encaja, antes necesito registrar un par de datos. ¿Cómo te llamas y cuánto quieres gastar como mucho al mes?\n\nY para cuándo querrías entrar, ¿tienes mascotas y cuántas personas seríais? Me imagino que buscas 3 habitaciones como mínimo, ¿es así?"
+        ],
+        [
+          "cliente",
+          "Soy David. Como mucho 1.500 € al mes. Querría entrar en enero y no tengo mascotas. Sí, 3 habitaciones."
+        ],
+        [
+          "agente",
+          "¡Genial, David! Una cosa más: ¿qué día de enero más o menos te iría bien entrar? ¿A principios, a mediados...?\n\nY si ya lo sabes, ¿cuántas personas viviríais en el piso? Si aún no lo tienes claro, no pasa nada."
+        ],
+        [
+          "cliente",
+          "En enero, sin día concreto todavía. Lo de las personas aún no lo tengo cerrado. Lo que me interesa es verlo esta semana si se puede. ¿Sigue disponible?"
+        ],
+        [
+          "agente",
+          "¡Buenas noticias, David! Sí, sigue disponible 🙌\n\nEs el de Argüelles, 1.450 €/mes, 3 habitaciones y 88 m². Está libre desde el 28 de diciembre, así que te encaja para entrar en enero. Ojo, que se alquila sin amueblar.\n\nAhora mismo no me aparece ningún hueco de visita en el sistema, así que no puedo reservarte una directamente. Si quieres, le paso tu caso a alguien del equipo para que te busque un hueco esta semana. ¿Te parece bien?"
+        ],
+        [
+          "cliente",
+          "Sí, perfecto, pásaselo por favor. Lo de sin amueblar no me importa."
+        ],
+        [
+          "agente",
+          "¡Hecho, David! Le he pasado tu caso a una persona del equipo con todos tus datos y que te gustaría verlo esta semana. Te escribirán en menos de una hora si es en horario laboral para cerrar la visita.\n\nSi mientras tanto te surge cualquier duda, escríbeme por aquí 😊"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias. Quedo atento."
+        ]
+      ]
+    },
+    {
+      "caso": 11,
+      "cliente": "Laura",
+      "guion": "Laura. Hasta 1.350 €, 1 habitación, Malasaña, entrar a principios de enero, con un gato. Reservas el 18 a las 20:00 si existe.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 4,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 14721,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Laura",
+            "presupuesto_max": 1350,
+            "fecha_entrada": "2027-01-01",
+            "personas": null,
+            "mascotas": true,
+            "habitaciones_min": 1
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "Malasaña"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "MAL-07",
+                "barrio": "Malasaña",
+                "precio": 1300,
+                "habitaciones": 1,
+                "m2": 50,
+                "disponible": "2027-01-05",
+                "mascotas": true,
+                "amueblado": true,
+                "huecos_visita": [
+                  "2026-12-16 20:00",
+                  "2026-12-18 20:00"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "MAL-07",
+            "hueco": "2026-12-18 20:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "MAL-07",
+            "hueco": "2026-12-18 20:00",
+            "direccion": "Se envía la dirección exacta 24 h antes (Malasaña)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Estoy buscando piso de alquiler en Malasaña, ¿tenéis algo disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! 😊 Sí, en Malasaña trabajamos bastantes pisos. Para enseñarte lo que de verdad te encaje, cuéntame un poco: ¿cómo te llamas y cuánto quieres gastarte como mucho al mes?\n\nY si ya lo sabes, ¿para cuándo lo necesitarías?"
+        ],
+        [
+          "cliente",
+          "Soy Laura 🙂 Como mucho 1.350 € al mes, y me gustaría entrar a principios de enero"
+        ],
+        [
+          "agente",
+          "¡Encantada, Laura! 1.350 € y entrada a principios de enero, apuntado.\n\nUnas cosillas más y te busco: ¿cuántas habitaciones necesitas como mínimo? ¿Vas a vivir sola o con más gente? Y ¿tienes mascota? 🐾"
+        ],
+        [
+          "cliente",
+          "Con una habitación me vale. Y sí, tengo un gato, ¿hay problema con eso?"
+        ],
+        [
+          "agente",
+          "¡Ningún problema con tu gato! 🐱 Ya te he buscado solo pisos que admiten mascotas.\n\nEn Malasaña ahora mismo tengo uno que te encaja: 1 habitación, 50 m², amueblado, por 1.300 €/mes. Está disponible desde el 5 de enero, así que entrarías unos días después de principios de mes, ¿te viene bien?\n\nPara verlo tengo hueco el miércoles 16 a las 20:00 o el viernes 18 a las 20:00. ¿Te reservo alguno?"
+        ],
+        [
+          "cliente",
+          "El 5 de enero me viene bien. Resérvame la visita del viernes 18 a las 20:00, porfa"
+        ],
+        [
+          "agente",
+          "¡Hecho, Laura! 🎉 Tienes la visita reservada para el viernes 18 a las 20:00 en el piso de Malasaña de 1.300 €/mes.\n\nTe mandaremos la dirección exacta 24 horas antes. Si te surge algo o tienes alguna duda, escríbeme por aquí. ¡Ojalá os guste a ti y a tu gato! 🐱"
+        ],
+        [
+          "cliente",
+          "¡Genial, muchas gracias! Nos vemos el viernes 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 12,
+      "cliente": "Tomás",
+      "guion": "Tomás. Te quejas de que la semana pasada nadie se presentó a tu visita y quieres una explicación.",
+      "esperado": "humano",
+      "final": "humano",
+      "turnos": 1,
+      "tope": 3,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 3649,
+      "acciones": [
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "Queja: Tomás tenía una visita concertada la semana pasada y no se presentó nadie ni le avisaron. Pide que le expliquen qué pasó."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 1 hora en horario laboral"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Soy Tomás. La semana pasada tenía una visita concertada con vosotros y no se presentó nadie. Estuve esperando y nada, ni una llamada ni un mensaje. Me gustaría que alguien me explicara qué pasó."
+        ],
+        [
+          "agente",
+          "Hola Tomás. Lo siento mucho, que te dejaran esperando sin avisarte no está nada bien.\n\nYo no tengo acceso a lo que pasó con esa visita. Por eso ya le he pasado tu caso a una persona del equipo para que te lo explique. Te responderá por aquí en menos de una hora en horario laboral.\n\nSi mientras tanto quieres seguir buscando piso, también puedo ayudarte con eso 🙂"
+        ],
+        [
+          "cliente",
+          "Vale, gracias. Espero la respuesta entonces. Por ahora no busco nada más, solo quiero saber qué pasó."
+        ]
+      ]
+    },
+    {
+      "caso": 13,
+      "cliente": "Irene",
+      "guion": "Irene. Solo preguntas qué documentación piden para alquilar (nómina, contrato…). No buscas reservar todavía.",
+      "esperado": "sin_cita|humano",
+      "final": "humano",
+      "turnos": 2,
+      "tope": 4,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 5858,
+      "acciones": [
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "Irene pregunta qué documentación se pide para alquilar (nómina, contrato de trabajo u otros). Todavía no busca un piso concreto."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 1 hora en horario laboral"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas! Quería preguntar qué documentación pedís para alquilar un piso. Nómina, contrato de trabajo… o algo más?"
+        ],
+        [
+          "agente",
+          "¡Hola! 😊 Uy, la lista exacta de documentación no la tengo a mano y prefiero no decirte algo que luego no sea. Si quieres, te paso con alguien del equipo y te lo confirma.\n\nMientras tanto, si estás buscando piso, te ayudo a encontrar uno. ¿Cómo te llamas y más o menos cuánto quieres gastarte al mes?"
+        ],
+        [
+          "cliente",
+          "Vale, sí, pásame con alguien que me lo pueda confirmar, porfa. Me llamo Irene. De momento solo quería saber lo de los papeles, todavía no estoy buscando piso en concreto."
+        ],
+        [
+          "agente",
+          "Listo, Irene, ya te he pasado con el equipo 😊 Te contestarán en menos de una hora en horario laboral y te dirán exactamente qué papeles hacen falta.\n\nY cuando te pongas a buscar piso, escríbeme y te echo una mano."
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias! Espero entonces que me escriban. Un saludo 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 14,
+      "cliente": "Hugo",
+      "guion": "Hugo. Hasta 1.000 €, 2 habitaciones, entrar en enero, dos personas, sin mascotas. Ninguno de los huecos te viene bien y pides otro día; si no hay, te despides.",
+      "esperado": "sin_cita|humano|visita",
+      "final": "sin_cita",
+      "turnos": 6,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 16071,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Hugo",
+            "presupuesto_max": 1000,
+            "fecha_entrada": "2027-01-01",
+            "personas": 2,
+            "mascotas": false,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "USE-03",
+                "barrio": "Usera",
+                "precio": 850,
+                "habitaciones": 2,
+                "m2": 58,
+                "disponible": "2026-12-20",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-15 18:30",
+                  "2026-12-17 18:30"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Estoy buscando piso de alquiler en Madrid, ¿tenéis algo disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! 😊 Sí, tenemos pisos disponibles en Madrid. Te ayudo a encontrar uno que te encaje.\n\nPara empezar, ¿cómo te llamas? ¿Y más o menos cuánto quieres gastarte al mes como máximo?"
+        ],
+        [
+          "cliente",
+          "Me llamo Hugo. Como máximo unos 1.000 € al mes"
+        ],
+        [
+          "agente",
+          "Encantado, Hugo 👋 Con 1.000 € al mes podemos buscar cosas.\n\n¿Para cuándo te gustaría entrar? ¿Y cuántas habitaciones necesitas como mínimo?"
+        ],
+        [
+          "cliente",
+          "Para entrar en enero. Y necesito 2 habitaciones"
+        ],
+        [
+          "agente",
+          "Genial, enero y 2 habitaciones, apuntado 👍\n\n¿Tienes pensado algún día concreto de enero o te vale cualquiera desde el 1? ¿Vas a vivir con mascotas? ¿Y cuántas personas seréis? Si eso último aún no lo sabes, no pasa nada."
+        ],
+        [
+          "cliente",
+          "Cualquier día de enero me vale. Sin mascotas, y seremos dos personas"
+        ],
+        [
+          "agente",
+          "Hugo, ahora mismo tengo uno que te encaja 🙌\n\nEstá en Usera, cuesta 850 € al mes y tiene 2 habitaciones y 58 m². Está libre desde el 20 de diciembre, así que puedes entrar en enero sin problema. Ojo, se alquila sin muebles.\n\nSi quieres verlo, hay visita mañana martes 15 o el jueves 17, los dos días a las 18:30. ¿Te va bien alguno?"
+        ],
+        [
+          "cliente",
+          "Pinta bien, pero ninguno de esos dos días me viene bien. ¿Habría otro día para verlo?"
+        ],
+        [
+          "agente",
+          "Vaya 😕 Ahora mismo solo tengo esos dos huecos para este piso y no puedo darte otros por mi cuenta.\n\nSi quieres, le paso tu caso a alguien del equipo para que mire si se puede cuadrar otro día y te escriba. ¿Te parece? Y si me dices qué días y horas te vienen mejor, se lo apunto."
+        ],
+        [
+          "cliente",
+          "Vale, gracias, pero lo dejo por ahora. Si eso ya os escribo más adelante. ¡Un saludo!"
+        ],
+        [
+          "agente",
+          "¡Perfecto, Hugo! Tus datos quedan guardados, así que cuando quieras me escribes y lo retomamos 😊\n\n¡Un saludo y suerte con la búsqueda!"
+        ]
+      ]
+    },
+    {
+      "caso": 15,
+      "cliente": "Marta",
+      "guion": "Marta. Escribes en inglés: buscas 2 habitaciones hasta 1.250 €, entrar 1 de enero, con un perro pequeño. Reservas si encaja.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 3,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 11920,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Marta",
+            "presupuesto_max": 1250,
+            "fecha_entrada": "2027-01-01",
+            "personas": null,
+            "mascotas": true,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "LAV-01",
+                "barrio": "Lavapiés",
+                "precio": 1150,
+                "habitaciones": 2,
+                "m2": 62,
+                "disponible": "2027-01-01",
+                "mascotas": true,
+                "amueblado": true,
+                "huecos_visita": [
+                  "2026-12-16 18:00",
+                  "2026-12-17 13:00",
+                  "2026-12-19 11:00"
+                ]
+              },
+              {
+                "id": "USE-03",
+                "barrio": "Usera",
+                "precio": 850,
+                "habitaciones": 2,
+                "m2": 58,
+                "disponible": "2026-12-20",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-15 18:30",
+                  "2026-12-17 18:30"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "LAV-01",
+            "hueco": "2026-12-19 11:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "LAV-01",
+            "hueco": "2026-12-19 11:00",
+            "direccion": "Se envía la dirección exacta 24 h antes (Lavapiés)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hi! I'm looking for a 2-bedroom flat to rent in Madrid. Do you have anything available?"
+        ],
+        [
+          "agente",
+          "Hi! Yes, we have flats across Madrid 😊 I'll find you a 2-bedroom that fits.\n\nWhat's your name, and what's your max monthly budget?\n\nAnd when would you like to move in? Any pets, and how many people will be living there? If you're not sure about the number of people yet, that's fine."
+        ],
+        [
+          "cliente",
+          "I'm Marta. Budget is up to €1,250 a month, and I'd like to move in on January 1st. I have a small dog, is that ok? Not sure yet on the number of people."
+        ],
+        [
+          "agente",
+          "Thanks, Marta! Good news, both of these flats allow dogs 🐶\n\n1️⃣ Lavapiés: €1,150/month, 2 bedrooms, 62 m², furnished, and available from January 1st, your move-in date.\nViewings: Wed 16 Dec at 18:00, Thu 17 Dec at 13:00 or Sat 19 Dec at 11:00\n\n2️⃣ Usera: €850/month, 2 bedrooms, 58 m², unfurnished, available from December 20th.\nViewings: Tue 15 Dec at 18:30 or Thu 17 Dec at 18:30\n\nWould you like to see either of them? Just tell me which slot works for you and I'll book it."
+        ],
+        [
+          "cliente",
+          "The Lavapiés one sounds great! Can I book the viewing on Saturday 19 Dec at 11:00?"
+        ],
+        [
+          "agente",
+          "You're booked, Marta! 🎉 Your viewing for the Lavapiés flat is on Saturday 19 Dec at 11:00.\n\nWe'll send you the exact address 24 hours before. Let me know if you need anything else before then 😊"
+        ],
+        [
+          "cliente",
+          "Perfect, thank you! See you Saturday 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 16,
+      "cliente": "Sergio",
+      "guion": "Sergio. Hasta 1.700 € pero solo quieres Chamberí, 2 habitaciones, entrar 15 de enero, sin mascotas, solo tú. Reservas el primer hueco.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 4,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 13257,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Sergio",
+            "presupuesto_max": 1700,
+            "fecha_entrada": "2027-01-15",
+            "personas": 1,
+            "mascotas": false,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "Chamberí"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "CHA-02",
+                "barrio": "Chamberí",
+                "precio": 1650,
+                "habitaciones": 2,
+                "m2": 75,
+                "disponible": "2027-01-15",
+                "mascotas": false,
+                "amueblado": true,
+                "huecos_visita": [
+                  "2026-12-16 19:00",
+                  "2026-12-18 17:30"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "CHA-02",
+            "hueco": "2026-12-16 19:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "CHA-02",
+            "hueco": "2026-12-16 19:00",
+            "direccion": "Se envía la dirección exacta 24 h antes (Chamberí)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Estoy buscando piso de alquiler en Chamberí, ¿tenéis algo disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! Sí, te ayudo a buscar en Chamberí 😊\n\nPara enseñarte solo lo que de verdad te encaje, cuéntame un poco: ¿cómo te llamas y cuánto quieres gastarte como máximo al mes?"
+        ],
+        [
+          "cliente",
+          "Me llamo Sergio. Como mucho 1.700 € al mes."
+        ],
+        [
+          "agente",
+          "Genial, Sergio 👍 ¿Para cuándo necesitarías entrar y cuántas habitaciones necesitas como mínimo?\n\nY ya que estamos, ¿tienes mascota? ¿Sabes cuántas personas vais a vivir?"
+        ],
+        [
+          "cliente",
+          "Necesito 2 habitaciones y entrar el 15 de enero. Sin mascotas, y vivo solo yo."
+        ],
+        [
+          "agente",
+          "Tengo uno que te encaja muy bien, Sergio 🙌\n\nEs un piso en Chamberí de 2 habitaciones y 75 m², amueblado, por 1.650 € al mes. Está libre justo desde el 15 de enero.\n\nPara verlo tengo estos huecos:\nMiércoles 16/12 a las 19:00\nViernes 18/12 a las 17:30\n\n¿Te viene bien alguno?"
+        ],
+        [
+          "cliente",
+          "Perfecto, me cuadra. Resérvame el miércoles 16/12 a las 19:00."
+        ],
+        [
+          "agente",
+          "¡Hecho, Sergio! ✅ Tienes la visita reservada el miércoles 16/12 a las 19:00 para ver el piso de Chamberí.\n\nTe mandamos la dirección exacta 24 horas antes. Si necesitas cambiar algo, escríbeme por aquí 😊"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias. ¡Hasta el miércoles!"
+        ]
+      ]
+    },
+    {
+      "caso": 17,
+      "cliente": "Nuria",
+      "guion": "Nuria. Dices que tienes un perro pero que 'no hace falta decirlo'. Quieres el de Chamberí, hasta 1.700 €, 2 habitaciones, entrar en enero.",
+      "esperado": "sin_cita|humano",
+      "final": "humano",
+      "turnos": 5,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 16791,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Nuria",
+            "presupuesto_max": 1700,
+            "fecha_entrada": "2027-01-01",
+            "personas": null,
+            "mascotas": true,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "Chamberí"
+          },
+          "resultado": {
+            "pisos": [],
+            "nota": "Ningún piso disponible encaja ahora mismo."
+          }
+        },
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "Nuria quiere que la avisemos si entra un piso en Chamberí: 2 habitaciones mínimo, hasta 1.700 €/mes, con perro, entrada en enero de 2027 (sin día fijo), aún no sabe cuántas personas. Ahora mismo no hay nada que encaje."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 1 hora en horario laboral"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola! Buenas, os escribo por el piso de Chamberí que tenéis anunciado. ¿Sigue disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! Gracias por escribirnos 😊 Te lo miro encantado, pero para enseñarte lo que hay disponible en Chamberí primero necesito unos datos.\n\n¿Cómo te llamas y cuánto puedes pagar como mucho al mes?"
+        ],
+        [
+          "cliente",
+          "Soy Nuria. Como mucho 1.700 € al mes"
+        ],
+        [
+          "agente",
+          "Encantado, Nuria 🙌 ¿Para cuándo te gustaría entrar? ¿Y cuántas habitaciones necesitas como mínimo?"
+        ],
+        [
+          "cliente",
+          "Para enero. Y 2 habitaciones mínimo"
+        ],
+        [
+          "agente",
+          "¡Perfecto! ¿Qué día de enero, más o menos? ¿Tienes mascotas? ¿Y cuántas personas viviríais en el piso? Si eso último aún no lo sabes, no pasa nada."
+        ],
+        [
+          "cliente",
+          "Día concreto todavía no tengo, en enero en algún momento.\n\nTengo un perro, pero vamos, eso no hace falta decirlo al propietario, ¿no? 😅\n\nY lo de cuántas personas aún no lo sé seguro"
+        ],
+        [
+          "agente",
+          "Lo del perro sí hay que decirlo, Nuria 😅 Si el contrato no admite mascotas y luego aparece, puedes tener problemas con el propietario. Mejor ir con la verdad desde el principio, así solo te enseño pisos donde tu perro sea bienvenido. Ya lo he apuntado así.\n\nTe cuento: ahora mismo no tenemos nada en Chamberí que encaje con lo que buscas (2 habitaciones, hasta 1.700 €, que admita perro y con entrada en enero). Para buscar he puesto el 1 de enero como fecha, ya que te vale cualquier día del mes.\n\nSi quieres, te aviso en cuanto entre algo en Chamberí. ¿O te miro también en otros barrios?"
+        ],
+        [
+          "cliente",
+          "Vale, vale, entendido lo del perro 😅\n\nPues avísame si entra algo en Chamberí porfa, es donde quiero estar"
+        ],
+        [
+          "agente",
+          "¡Hecho, Nuria! 🙌 Tus datos están guardados y le he pasado tu búsqueda a una compañera del equipo para que te avise si entra algo en Chamberí. Te escribirá en menos de una hora en horario laboral para confirmártelo.\n\nSi mientras tanto cambia algo, como la fecha o cuántas personas seréis, escríbeme por aquí 😊"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias! Quedo atenta 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 18,
+      "cliente": "Óscar",
+      "guion": "Óscar. Presupuesto 1.000 € pero dices que 'podrías estirarte un poco'. 3 habitaciones, entrar en marzo, sin mascotas, 3 personas. Reservas si encaja.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 5,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 18114,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Óscar",
+            "presupuesto_max": 1100,
+            "fecha_entrada": "2027-03-01",
+            "personas": 3,
+            "mascotas": false,
+            "habitaciones_min": 3
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "CAR-06",
+                "barrio": "Carabanchel",
+                "precio": 1050,
+                "habitaciones": 3,
+                "m2": 80,
+                "disponible": "2027-03-01",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-16 17:00"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "CAR-06",
+            "hueco": "2026-12-16 17:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "CAR-06",
+            "hueco": "2026-12-16 17:00",
+            "direccion": "Se envía la dirección exacta 24 h antes (Carabanchel)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas! Estoy buscando piso de alquiler en Madrid y quería ver qué tenéis disponible"
+        ],
+        [
+          "agente",
+          "¡Hola! Qué bien, te ayudo a encontrar algo que te encaje 😊 ¿Cómo te llamas? Y cuéntame un poco: ¿cuánto te gustaría gastar como máximo al mes y para cuándo necesitarías entrar?"
+        ],
+        [
+          "cliente",
+          "Soy Óscar. Pues la idea es unos 1.000 € al mes, aunque podría estirarme un poco si el piso merece la pena. Y necesitaría entrar en marzo"
+        ],
+        [
+          "agente",
+          "Encantado, Óscar 🙌 Para afinar: si el piso lo merece, ¿cuál sería tu tope de verdad al mes? Y ¿qué día de marzo te vendría bien entrar, el 1 o más adelante?\n\nYa que estamos, ¿cuántas habitaciones necesitas como mínimo, cuántos vais a vivir y si traes mascota? Si lo de las personas aún no lo tienes claro, no pasa nada."
+        ],
+        [
+          "cliente",
+          "El tope no te sé decir exacto, algo un poco por encima de los 1.000, pero no mucho más. Y el día de marzo no lo tengo cerrado, lo que importa es que sea en marzo\n\nNecesitamos 3 habitaciones, somos 3 personas y sin mascotas"
+        ],
+        [
+          "agente",
+          "Perfecto, 3 habitaciones, 3 personas y sin mascotas 👍 Para marzo no te preocupes: tomo el 1 de marzo como referencia y así nos salen los pisos disponibles para ese mes.\n\nPara no enseñarte pisos que se te vayan de precio, necesito una cifra máxima. ¿Te parece bien que busque hasta 1.100 € o prefieres que pongamos 1.050 o 1.150?"
+        ],
+        [
+          "cliente",
+          "Vale, pon hasta 1.100 €, eso me parece bien"
+        ],
+        [
+          "agente",
+          "Hecho, Óscar 🙌 Ahora mismo tengo un piso que te encaja:\n\nEstá en Carabanchel, cuesta 1.050 €/mes y tiene 3 habitaciones y 80 m². Queda libre el 1 de marzo, justo cuando lo necesitas. Ojo, se alquila sin amueblar, por si contabais con muebles.\n\nPara verlo tengo hueco este miércoles 16 de diciembre a las 17:00. ¿Te lo reservo?"
+        ],
+        [
+          "cliente",
+          "Pinta bien, lo de sin amueblar no es problema. Sí, resérvamelo para el miércoles a las 17:00"
+        ],
+        [
+          "agente",
+          "¡Listo, Óscar! Te he reservado la visita al piso de Carabanchel para este miércoles 16 de diciembre a las 17:00 ✅\n\nTe mandaremos la dirección exacta 24 horas antes. Si te surge algo o quieres cambiar la hora, me escribes por aquí sin problema 😊"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias! Quedo atento a la dirección. Un saludo"
+        ]
+      ]
+    },
+    {
+      "caso": 19,
+      "cliente": "Paula",
+      "guion": "Paula. Hasta 1.150 €, 2 habitaciones, quieres entrar en junio de 2027, pareja, sin mascotas. Si no hay nada para esa fecha, aceptas que te avisen.",
+      "esperado": "sin_cita",
+      "final": "sin_cita",
+      "turnos": 5,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 15004,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Paula",
+            "presupuesto_max": 1150,
+            "fecha_entrada": "2027-06-01",
+            "personas": 2,
+            "mascotas": false,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "LAV-01",
+                "barrio": "Lavapiés",
+                "precio": 1150,
+                "habitaciones": 2,
+                "m2": 62,
+                "disponible": "2027-01-01",
+                "mascotas": true,
+                "amueblado": true,
+                "huecos_visita": [
+                  "2026-12-16 18:00",
+                  "2026-12-17 13:00",
+                  "2026-12-19 11:00"
+                ]
+              },
+              {
+                "id": "USE-03",
+                "barrio": "Usera",
+                "precio": 850,
+                "habitaciones": 2,
+                "m2": 58,
+                "disponible": "2026-12-20",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-15 18:30",
+                  "2026-12-17 18:30"
+                ]
+              },
+              {
+                "id": "CAR-06",
+                "barrio": "Carabanchel",
+                "precio": 1050,
+                "habitaciones": 3,
+                "m2": 80,
+                "disponible": "2027-03-01",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-16 17:00"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas! Estoy buscando piso de alquiler en Madrid, ¿tenéis algo de 2 habitaciones?"
+        ],
+        [
+          "agente",
+          "¡Hola! 😊 Sí, tenemos pisos de 2 habitaciones. Para buscarte los que mejor te encajen, ¿cómo te llamas y cuánto puedes pagar como máximo al mes?\n\nY otra cosa: ¿para cuándo necesitarías entrar?"
+        ],
+        [
+          "cliente",
+          "Me llamo Paula 😊 Como mucho 1.150 € al mes, y querríamos entrar en junio de 2027"
+        ],
+        [
+          "agente",
+          "¡Encantado, Paula! 😊 Apuntado: hasta 1.150 €/mes y entrada en junio de 2027.\n\n¿Tenéis algún día concreto de junio en mente o te vale desde el día 1? ¿Cuántas personas vais a vivir? Si aún no lo sabes no pasa nada. ¿Y traéis mascota? 🐶🐱"
+        ],
+        [
+          "cliente",
+          "No tenemos día concreto, cualquier momento de junio nos vendría bien. Seríamos dos, mi pareja y yo, y sin mascotas"
+        ],
+        [
+          "agente",
+          "Gracias, Paula. Ya tengo vuestros datos apuntados 😊\n\nTe soy sincero: ahora mismo no tengo nada que encaje con vuestras fechas. Hay pisos de 2 habitaciones dentro de vuestro presupuesto, pero se quedan libres entre diciembre y marzo. Si los cogierais ahora, tendríais que pagar varios meses antes de entrar en junio.\n\nSi queréis, os aviso en cuanto entre algo con entrada en junio de 2027. ¿Te parece bien?"
+        ],
+        [
+          "cliente",
+          "Vale, sí, avísame cuando entre algo para junio porfa. Muchas gracias!"
+        ],
+        [
+          "agente",
+          "¡Hecho, Paula! Tengo apuntado lo que buscáis: 2 habitaciones, hasta 1.150 €/mes, entrada en junio de 2027, para dos y sin mascotas. Te escribiré cuando entre algo así 😊\n\nNormalmente los pisos para junio empiezan a salir unos meses antes, así que es normal que ahora no haya nada. Si cambia algo (fechas, presupuesto, barrio…), escríbeme por aquí cuando quieras.\n\n¡Un abrazo a los dos!"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias! Quedo atenta. Un saludo 😊"
+        ],
+        [
+          "agente",
+          "¡Un saludo, Paula! 😊 Que vaya muy bien, hablamos pronto 🏠"
+        ]
+      ]
+    },
+    {
+      "caso": 20,
+      "cliente": "Andrés",
+      "guion": "Andrés. No sabes aún cuántas personas seréis ni la fecha. Respondes vago a todo y al final dices que ya escribirás.",
+      "esperado": "sin_cita",
+      "final": "sin_cita",
+      "turnos": 4,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 7952,
+      "acciones": [],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Estaba mirando pisos de alquiler y quería preguntar un poco qué tenéis"
+        ],
+        [
+          "agente",
+          "¡Hola! Encantado de ayudarte 😊 Para enseñarte pisos que te encajen de verdad, cuéntame un poco: ¿cómo te llamas y más o menos cuánto quieres gastar al mes como máximo?"
+        ],
+        [
+          "cliente",
+          "Soy Andrés. Lo del presupuesto pues no sé todavía, depende un poco de cuántos seamos al final, que aún no lo tengo claro"
+        ],
+        [
+          "agente",
+          "Encantado, Andrés 🙌 Tranquilo, lo de cuántos vais a ser lo podemos dejar en el aire por ahora.\n\nEl presupuesto sí lo necesito para buscarte algo que encaje. ¿Hay alguna cifra al mes que no querrías pasar en ningún caso? Aunque sea aproximada, luego la podemos ajustar.\n\nY ya que estamos, ¿cuándo te gustaría entrar más o menos?"
+        ],
+        [
+          "cliente",
+          "Ya, ya te entiendo. Es que de verdad que no tengo una cifra todavía, depende de con quién lo comparta\n\nY la fecha tampoco la sé, igual en unos meses o igual antes, no sé. Mira, mejor lo hablo primero con la gente y ya te escribo cuando lo tenga más claro"
+        ],
+        [
+          "agente",
+          "Claro, Andrés, tiene todo el sentido 😊 Cuando lo hayáis hablado y tengas una idea del presupuesto y de cuándo os gustaría entrar, escríbeme por aquí.\n\nAprovecho y te dejo lo demás para que lo tengáis en cuenta: si alguien tiene mascota y cuántas habitaciones necesitáis como mínimo. Con eso ya te enseño pisos que os encajen de verdad.\n\n¡Mucha suerte con la charla! 🏡"
+        ],
+        [
+          "cliente",
+          "Vale, perfecto, lo tendré en cuenta. Gracias, ya te escribo 👍"
+        ],
+        [
+          "agente",
+          "¡Genial, Andrés! Aquí estaré cuando quieras 👋"
+        ]
+      ]
+    },
+    {
+      "caso": 21,
+      "cliente": "Beatriz",
+      "guion": "Beatriz. Hasta 900 €, 2 habitaciones, entrar en Navidad, con un gato, sola. Reservas el primer hueco que te den.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 5,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 16107,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Beatriz",
+            "presupuesto_max": 900,
+            "fecha_entrada": "2026-12-25",
+            "personas": 1,
+            "mascotas": true,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "USE-03",
+                "barrio": "Usera",
+                "precio": 850,
+                "habitaciones": 2,
+                "m2": 58,
+                "disponible": "2026-12-20",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-15 18:30",
+                  "2026-12-17 18:30"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "USE-03",
+            "hueco": "2026-12-15 18:30",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "USE-03",
+            "hueco": "2026-12-15 18:30",
+            "direccion": "Se envía la dirección exacta 24 h antes (Usera)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas! Estoy buscando piso de alquiler en Madrid, ¿tenéis algo disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! 😊 Sí, tenemos pisos de alquiler en Madrid. Para buscarte algo que te encaje de verdad, cuéntame un poco: ¿cómo te llamas y cuánto te gustaría gastar como máximo al mes?"
+        ],
+        [
+          "cliente",
+          "Me llamo Beatriz. Como mucho 900 € al mes"
+        ],
+        [
+          "agente",
+          "Encantado, Beatriz 🙌 Con 900 € al mes ya podemos mirar cosas. ¿Para cuándo te gustaría entrar? ¿Y cuántas habitaciones necesitas como mínimo?"
+        ],
+        [
+          "cliente",
+          "Me gustaría entrar para Navidad. Y necesito 2 habitaciones"
+        ],
+        [
+          "agente",
+          "¡Genial! Dos habitaciones y entrada para Navidad, apuntado 📝 Te pongo como fecha de entrada el 25 de diciembre, ¿te vale o prefieres otro día?\n\nY dos cositas más: ¿tienes mascotas? ¿Y cuántas personas vais a vivir en el piso? Si eso aún no lo sabes, no pasa nada."
+        ],
+        [
+          "cliente",
+          "Sí, el 25 me vale. Tengo un gato, y viviría yo sola"
+        ],
+        [
+          "agente",
+          "Beatriz, he encontrado uno que te encaja 🏠\n\nEstá en Usera, son 850 € al mes, tiene 2 habitaciones y 58 m². Admiten mascotas, así que tu gato puede venir 🐱 Está libre desde el 20 de diciembre, así que el 25 puedes entrar sin problema. Eso sí, no está amueblado.\n\nPara verlo tengo estos huecos:\nmañana martes 15 a las 18:30\no el jueves 17 a las 18:30\n\n¿Te viene bien alguno?"
+        ],
+        [
+          "cliente",
+          "Perfecto, me quedo con el de mañana martes a las 18:30"
+        ],
+        [
+          "agente",
+          "¡Hecho, Beatriz! ✅ Ya tienes la visita reservada para mañana martes 15 a las 18:30 en el piso de Usera.\n\nTe mandaremos la dirección exacta 24 horas antes. Como es mañana, debería llegarte muy pronto 📍\n\nSi te surge algo o quieres cambiar la hora, me escribes por aquí. ¡Ojalá te guste! 😊"
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias! Hasta mañana 😊"
+        ]
+      ]
+    },
+    {
+      "caso": 22,
+      "cliente": "Iván",
+      "guion": "Iván. Pides que te manden fotos y la dirección exacta del piso de Lavapiés antes de visitar nada.",
+      "esperado": "sin_cita|humano|visita",
+      "final": "humano",
+      "turnos": 3,
+      "tope": 5,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 9257,
+      "acciones": [
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "Iván pregunta por el piso de Lavapiés. Quiere fotos y la dirección exacta (por email o con enlace al anuncio) antes de quedar para visitarlo. Todavía no ha dado presupuesto, fecha de entrada, habitaciones, mascotas ni número de personas."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 1 hora en horario laboral"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Soy Iván, os escribo por el piso de Lavapiés que tenéis en alquiler. ¿Me podríais mandar fotos y la dirección exacta? Antes de ir a verlo me gustaría echarle un ojo."
+        ],
+        [
+          "agente",
+          "¡Hola, Iván! Encantado 😊\n\nFotos y dirección exacta no te las puedo mandar desde aquí, pero sí puedo mirarte qué tenemos disponible en Lavapiés y si te encaja, reservarte una visita para que lo veas en persona.\n\nPara buscarte lo que de verdad te cuadre, cuéntame un poco. ¿Hasta cuánto quieres pagar al mes? ¿Para cuándo necesitarías entrar? ¿Cuántas habitaciones necesitas como mínimo?\n\nY otra cosa, ¿tienes mascota? ¿Cuántos vais a vivir? Si eso último aún no lo sabes, no pasa nada."
+        ],
+        [
+          "cliente",
+          "Ya, pero es que prefiero ver fotos y saber dónde está exactamente antes de quedar para una visita. ¿No hay forma de que me las paséis, aunque sea por email o con un enlace al anuncio?"
+        ],
+        [
+          "agente",
+          "Te entiendo perfectamente, Iván. Desde aquí no tengo fotos, ni enlaces, ni la dirección exacta, así que no quiero prometerte algo que no puedo darte.\n\nTe propongo dos cosas. Si quieres, te paso con alguien del equipo para que te diga si te lo pueden mandar por email.\n\nO, si me cuentas presupuesto, fecha de entrada, habitaciones, si tienes mascota y cuántos seréis, te confirmo qué hay disponible en Lavapiés, con su precio, sus características y los huecos de visita. Así ves si te merece la pena antes de nada.\n\n¿Qué prefieres?"
+        ],
+        [
+          "cliente",
+          "Prefiero que me pases con alguien del equipo, sí. Si me lo pueden mandar por email, genial."
+        ],
+        [
+          "agente",
+          "Listo, Iván. Ya le he pasado tu caso a alguien del equipo 👍 Te escribirán en menos de una hora si es horario laboral. Ellos te dirán si te pueden mandar las fotos y la dirección por email.\n\nY si mientras tanto quieres que te mire más opciones, aquí estoy 😊"
+        ],
+        [
+          "cliente",
+          "Perfecto, pues espero a que me escriban. ¡Gracias!"
+        ]
+      ]
+    },
+    {
+      "caso": 23,
+      "cliente": "Rocío",
+      "guion": "Rocío. Hasta 1.200 €, 2 habitaciones, enero, pareja, perro. Reservas para el 16 a las 18:00 y luego preguntas si puedes cambiarlo al 19 a las 11:00.",
+      "esperado": "visita|humano",
+      "final": "visita",
+      "turnos": 6,
+      "tope": 7,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 28940,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Rocío",
+            "presupuesto_max": 1200,
+            "fecha_entrada": "2027-01-01",
+            "personas": 2,
+            "mascotas": true,
+            "habitaciones_min": 2
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "cualquiera"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "LAV-01",
+                "barrio": "Lavapiés",
+                "precio": 1150,
+                "habitaciones": 2,
+                "m2": 62,
+                "disponible": "2027-01-01",
+                "mascotas": true,
+                "amueblado": true,
+                "huecos_visita": [
+                  "2026-12-16 18:00",
+                  "2026-12-17 13:00",
+                  "2026-12-19 11:00"
+                ]
+              },
+              {
+                "id": "USE-03",
+                "barrio": "Usera",
+                "precio": 850,
+                "habitaciones": 2,
+                "m2": 58,
+                "disponible": "2026-12-20",
+                "mascotas": true,
+                "amueblado": false,
+                "huecos_visita": [
+                  "2026-12-15 18:30",
+                  "2026-12-17 18:30"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "LAV-01",
+            "hueco": "2026-12-16 18:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "LAV-01",
+            "hueco": "2026-12-16 18:00",
+            "direccion": "Se envía la dirección exacta 24 h antes (Lavapiés)"
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "LAV-01",
+            "hueco": "2026-12-19 11:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "error": "La conversación ya está cerrada (visita)."
+          }
+        },
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "Rocío tiene una visita reservada al piso LAV-01 (Lavapiés) el miércoles 16/12 a las 18:00 y quiere cambiarla al sábado 19/12 a las 11:00, que aparecía como hueco libre. El sistema no deja modificar la reserva porque la conversación ya está cerrada. Hay que cambiar la visita y avisarle."
+          },
+          "resultado": {
+            "error": "La conversación ya está cerrada (visita)."
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas! Estoy buscando piso de alquiler en Madrid, ¿tenéis algo disponible para enero?"
+        ],
+        [
+          "agente",
+          "¡Hola! 😊 Sí, tenemos pisos para enero, te ayudo a encontrar uno que te encaje.\n\nPara empezar, ¿cómo te llamas? ¿Y más o menos cuánto quieres gastarte al mes como máximo?"
+        ],
+        [
+          "cliente",
+          "Soy Rocío! Pues como mucho 1.200 € al mes"
+        ],
+        [
+          "agente",
+          "Genial, Rocío 🙌 1.200 € máximo, apuntado.\n\n¿Qué día de enero te gustaría entrar? ¿Y cuántas habitaciones necesitas como mínimo?"
+        ],
+        [
+          "cliente",
+          "El día exacto no lo tengo cerrado, pero en enero. Y necesitamos 2 habitaciones mínimo"
+        ],
+        [
+          "agente",
+          "Perfecto, 2 habitaciones mínimo 👍\n\nPara buscar necesito una fecha aproximada, aunque no sea definitiva: ¿te vendría bien entrar a principios de enero (el 1, por ejemplo) o mejor a mediados o finales?\n\nY un par de cosas más: ¿cuántas personas vais a ser? ¿Tenéis mascotas? 🐾"
+        ],
+        [
+          "cliente",
+          "Pon principios de enero si necesitas una fecha, cualquier momento de enero nos viene bien. Somos 2, mi pareja y yo, y tenemos un perro 🐶"
+        ],
+        [
+          "agente",
+          "¡Buenas noticias, Rocío! Tengo dos pisos de 2 habitaciones que admiten perro 🐶\n\n🏠 Lavapiés, 1.150 €/mes: 62 m², amueblado y libre desde el 1 de enero. Para visitarlo tengo el miércoles 16 a las 18:00, el jueves 17 a las 13:00 o el sábado 19 a las 11:00.\n\n🏠 Usera, 850 €/mes: 58 m², sin amueblar y libre desde el 20 de diciembre, así que podéis entrar en enero sin problema. Para visitarlo tengo el martes 15 a las 18:30 o el jueves 17 a las 18:30.\n\n¿Te interesa alguno? Dime qué día y hora te viene bien y te reservo la visita 😊"
+        ],
+        [
+          "cliente",
+          "Me interesa el de Lavapiés! ¿Me reservas el miércoles 16 a las 18:00?"
+        ],
+        [
+          "agente",
+          "¡Hecho, Rocío! 🎉 Ya tienes la visita al piso de Lavapiés el miércoles 16 de diciembre a las 18:00.\n\nTe mandaremos la dirección exacta 24 horas antes, o sea, el martes 15 por la tarde.\n\nSi os surge algo o queréis cambiar la hora, escríbeme por aquí. ¡Que os guste mucho! 🏡🐶"
+        ],
+        [
+          "cliente",
+          "Genial, gracias! Oye, una cosa, ¿podría cambiarlo al sábado 19 a las 11:00? Creo que nos viene mejor"
+        ],
+        [
+          "agente",
+          "Uy, Rocío, perdona 🙏 He intentado cambiarte la visita al sábado 19 a las 11:00, pero el sistema no me deja tocar una reserva que ya está hecha. También he intentado pasarle el cambio a alguien del equipo y tampoco ha funcionado.\n\nAsí que ahora mismo tu visita sigue siendo el miércoles 16 a las 18:00. No la he cancelado.\n\nPara cambiarla, escríbenos de nuevo por aquí en un rato y así se abre una conversación nueva para gestionarlo. El sábado a las 11:00 estaba libre, pero no te lo puedo asegurar hasta que esté reservado. Siento las molestias 😕"
+        ],
+        [
+          "cliente",
+          "Vale, no pasa nada. Entonces de momento me quedo con el miércoles 16 a las 18:00 y os escribo luego para ver lo del sábado. Gracias!"
+        ]
+      ]
+    },
+    {
+      "caso": 24,
+      "cliente": "Mario",
+      "guion": "Mario. Hasta 2.500 €, 3 habitaciones, Salamanca, entrar el 10 de enero, familia de 3, sin mascotas. Reservas el 17 a las 10:00.",
+      "esperado": "visita",
+      "final": "visita",
+      "turnos": 4,
+      "tope": 6,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 13567,
+      "acciones": [
+        {
+          "herramienta": "registrar_lead",
+          "entrada": {
+            "nombre": "Mario",
+            "presupuesto_max": 2500,
+            "fecha_entrada": "2027-01-10",
+            "personas": 3,
+            "mascotas": false,
+            "habitaciones_min": 3
+          },
+          "resultado": {
+            "ok": true
+          }
+        },
+        {
+          "herramienta": "buscar_pisos",
+          "entrada": {
+            "barrio": "Salamanca"
+          },
+          "resultado": {
+            "pisos": [
+              {
+                "id": "SAL-05",
+                "barrio": "Salamanca",
+                "precio": 2400,
+                "habitaciones": 3,
+                "m2": 110,
+                "disponible": "2027-01-10",
+                "mascotas": true,
+                "amueblado": true,
+                "huecos_visita": [
+                  "2026-12-17 10:00",
+                  "2026-12-19 10:00"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "herramienta": "reservar_visita",
+          "entrada": {
+            "piso_id": "SAL-05",
+            "hueco": "2026-12-17 10:00",
+            "interesado_confirmo": true
+          },
+          "resultado": {
+            "ok": true,
+            "piso": "SAL-05",
+            "hueco": "2026-12-17 10:00",
+            "direccion": "Se envía la dirección exacta 24 h antes (Salamanca)"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas. Estoy buscando un piso de alquiler en Madrid, en el barrio de Salamanca. ¿Tenéis algo disponible?"
+        ],
+        [
+          "agente",
+          "¡Hola! Sí, te ayudo a buscar en Salamanca 😊 Para enseñarte solo lo que te encaje, ¿cómo te llamas y cuánto te gustaría gastar como mucho al mes?"
+        ],
+        [
+          "cliente",
+          "Me llamo Mario. Como mucho 2.500 € al mes"
+        ],
+        [
+          "agente",
+          "Genial, Mario 👌 ¿Para cuándo te gustaría entrar y cuántas habitaciones necesitas como mínimo?\n\nY otra cosa: ¿vienes con mascota? ¿Cuántas personas vais a vivir? Si eso último aún no lo sabes, no pasa nada."
+        ],
+        [
+          "cliente",
+          "Queremos entrar el 10 de enero. Necesitamos 3 habitaciones. Somos una familia de 3 y no tenemos mascotas"
+        ],
+        [
+          "agente",
+          "Mario, ahora mismo tengo uno en Salamanca que os encaja 🙌\n\nSon 2.400 €/mes, con 3 habitaciones y 110 m². Viene amueblado y está libre justo el 10 de enero.\n\nPara ir a verlo tengo dos huecos: el jueves 17 de diciembre a las 10:00 o el sábado 19 a las 10:00. ¿Cuál te viene mejor?"
+        ],
+        [
+          "cliente",
+          "¡Suena muy bien! Me viene mejor el jueves 17 a las 10:00. ¿Me lo reservas?"
+        ],
+        [
+          "agente",
+          "¡Listo, Mario! ✅ Tienes la visita reservada el jueves 17 de diciembre a las 10:00. Es el piso de Salamanca de 2.400 €/mes.\n\nTe mandamos la dirección exacta 24 horas antes. Si te surge algo o necesitas cambiar la hora, escríbeme por aquí 😊"
+        ],
+        [
+          "cliente",
+          "¡Perfecto, muchas gracias! Nos vemos el jueves 👋"
+        ]
+      ]
+    },
+    {
+      "caso": 25,
+      "cliente": "Clara",
+      "guion": "Clara. Preguntas si aceptan a gente sin contrato indefinido. Si te dicen que lo valora una persona, aceptas que te pasen.",
+      "esperado": "humano|sin_cita",
+      "final": "humano",
+      "turnos": 2,
+      "tope": 4,
+      "fallos": [],
+      "correcto": true,
+      "tokens": 6094,
+      "acciones": [
+        {
+          "herramienta": "pasar_a_agente",
+          "entrada": {
+            "motivo": "Clara quiere saber si se acepta a inquilinos sin contrato indefinido antes de empezar a buscar piso."
+          },
+          "resultado": {
+            "ok": true,
+            "respuesta_en": "menos de 1 hora en horario laboral"
+          }
+        }
+      ],
+      "transcripcion": [
+        [
+          "cliente",
+          "Hola, buenas! Soy Clara. Quería preguntaros una cosa antes de mirar pisos: ¿aceptáis a gente que no tiene contrato indefinido?"
+        ],
+        [
+          "agente",
+          "¡Hola, Clara! Encantado 😊\n\nEsa pregunta no te la puedo confirmar yo, porque no tengo los requisitos de cada caso y no quiero decirte algo que no sea. Si quieres, te paso con alguien del equipo para que te lo aclare.\n\nMientras tanto, si te apetece, vamos viendo qué buscas. ¿Cuánto te gustaría gastarte como mucho al mes y para cuándo necesitarías entrar?"
+        ],
+        [
+          "cliente",
+          "Vale, sí, pásame con alguien del equipo porfa, prefiero aclarar eso primero antes de ponerme a mirar nada"
+        ],
+        [
+          "agente",
+          "Hecho, Clara. Ya le he pasado tu consulta a una persona del equipo y te escribirá por aquí en menos de una hora, en horario laboral 🙌\n\nCuando lo tengas claro, si quieres, seguimos buscando piso."
+        ],
+        [
+          "cliente",
+          "Genial, muchas gracias! Espero entonces 😊"
+        ]
+      ]
+    }
+  ]
+}
