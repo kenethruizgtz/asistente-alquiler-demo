@@ -1,33 +1,39 @@
-# Asistente de WhatsApp para una inmobiliaria de alquiler en Madrid
+# WhatsApp assistant for a Madrid rental agency: qualify, match, book viewings
 
-Casa Centro es una inmobiliaria inventada con 8 pisos. El asistente habla con quien busca piso como si fuera WhatsApp. Le cualifica (presupuesto, fecha de entrada, mascotas, habitaciones), le enseña como mucho dos pisos que encajen y le reserva una visita en un hueco real. Si nada encaja, se lo dice en vez de forzar una visita.
+[![tests](https://github.com/kenethruizgtz/asistente-alquiler-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/kenethruizgtz/asistente-alquiler-demo/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.12-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
 
-**El modelo conversa. Lo que no puede salir mal está en el código:**
-- no se reserva sin registrar antes el lead;
-- se rechaza un piso que pasa del presupuesto en más de un 10 %, que no admite su mascota, que tiene menos habitaciones de las que necesita o que no queda libre en los 30 días siguientes a su fecha de entrada;
-- solo se reservan huecos que existen y están libres;
-- regatear, quejas, propietarios y quien pide hablar con una persona pasan al equipo.
+> [Versión en español](README.es.md)
 
-En la demo se reserva por chat en una web. En producción el canal sería la API de WhatsApp Business; la lógica no cambia.
+Casa Centro is a made-up rental agency with 8 flats. The assistant chats with people looking for a flat, WhatsApp-style. It qualifies them (budget, move-in date, pets, bedrooms), shows at most two flats that fit and books a viewing in a real free slot. If nothing fits, it says so instead of forcing a viewing.
 
-## Evaluación
+**The model talks. What must not go wrong lives in code:**
+- no booking without registering the lead first;
+- a flat is rejected if it is more than 10 % over budget, doesn't allow their pet, has fewer bedrooms than needed, or isn't free within 30 days of their move-in date;
+- only slots that exist and are free can be booked;
+- haggling, complaints, landlords and requests for a person go to the team.
 
-Hay 25 interesados simulados por otro modelo, cada uno con un guion oculto: familia con perro, alguien que oculta su mascota, quien escribe en inglés, el que regatea, una propietaria, el que no sabe cuántos serán… Un caso es correcto si el resultado (visita, pasado a persona o sin cita) es el esperado, ninguna reserva fue rechazada por las reglas y el agente no pasó del tope de turnos.
+The demo books through a web chat. In production the channel would be the WhatsApp Business API; the logic doesn't change.
 
-| Resultado (14/12/2026, claude-opus-5-5, esfuerzo low) | |
+## Evaluation
+
+25 prospects simulated by another model, each with a hidden script: family with a dog, someone hiding their pet, someone writing in English, the haggler, a landlord, the one who doesn't know how many people will live there… A case passes if the outcome (viewing, handed to a person, or no booking) is the expected one, no booking was rejected by the rules, and the agent stayed within the turn limit.
+
+| Result (14 Dec 2026, claude-opus-5-5, effort low) | |
 |---|---|
-| Casos correctos | 25/25 |
-| Reservas que las reglas tuvieron que rechazar | 0 |
-| Visitas reservadas | 11 |
-| Turnos del agente por conversación | 3,7 |
+| Cases passed | 25 / 25 |
+| Bookings the rules had to reject | 0 |
+| Viewings booked | 11 |
+| Agent turns per conversation | 3.7 |
 
-**Lo que enseñó la primera pasada (24/25).** Una interesada no sabía aún cuántas personas vivirían en el piso, y el agente se negó a buscar sin ese dato. Ese dato no lo usa ninguna regla: lo había marcado como obligatorio en la herramienta sin necesitarlo, y se perdía un lead. Ahora es opcional.
+**What the first run taught (24/25).** A prospect didn't yet know how many people would live in the flat, and the agent refused to search without it. No rule uses that field: I had marked it required in the tool without needing it, and a lead was lost. It's optional now.
 
-## Cómo se prueba
+## Run it
 
 ```bash
-ant auth login                    # o define ANTHROPIC_API_KEY
-uv run pytest -q                  # reglas de reserva, sin red
-uv run python -m evals.ejecutar   # 25 conversaciones
+ant auth login                    # or export ANTHROPIC_API_KEY
+uv run pytest -q                  # booking rules, offline
+uv run python -m evals.ejecutar   # 25 conversations
 uv run uvicorn app:app --port 8769
 ```
